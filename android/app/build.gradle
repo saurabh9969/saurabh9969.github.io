@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+def host = project.property('wtHost')
+def store = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'com.weekendtribe.pune'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.weekendtribe.pune'
+        minSdk 23
+        targetSdk 36
+        versionCode ((System.getenv('BUILD_NUMBER') ?: '1') as int)
+        versionName "1.${versionCode}"
+        resValue 'string', 'host', host
+        resValue 'string', 'start_url', "https://${host}/?s=android"
+        // tells Android that this app and the website belong together, so no address bar is shown
+        resValue 'string', 'asset_statements', "[{\\\"relation\\\":[\\\"delegate_permission/common.handle_all_urls\\\"],\\\"target\\\":{\\\"namespace\\\":\\\"web\\\",\\\"site\\\":\\\"https://${host}\\\"}}]"
+        manifestPlaceholders = [host: host]
+    }
+    signingConfigs {
+        release {
+            if (store) {
+                storeFile file(store)
+                storePassword System.getenv('KEYSTORE_PASS')
+                keyAlias 'weekendtribe'
+                keyPassword System.getenv('KEYSTORE_PASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            signingConfig store ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0' }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weekend Tribe</string>
+    <string name="sc_party">Join a party</string>
+    <string name="sc_plan">Plan my event</string>
+    <color name="deep">#04303F</color>
+    <color name="pool">#2FC0DA</color>
+    <style name="Launch" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>
