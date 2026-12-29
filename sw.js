@@ -1,5 +1,5 @@
 // The page itself comes fresh from the internet, but never waits longer than 2.5 seconds for it. Everything with a version in its name is kept on the phone.
-const C='wt-v7foundation-20261229',F=["./","config.js","app.js?v=c8301639","app.css?v=a9b1dde5","cloud.js?v=57541a90","lang-hi.js?v=a703385d","lang-mr.js?v=301947f6","manifest.webmanifest","icon-192.png","icon-180.png","a/show.woff2","a/text.woff2","a/p-group.webp","a/p-portal.webp","a/p-h-pool.webp","a/p-h-meet.webp"];
+const C='wt-v7.1-login-20261229',F=["./","config.js","app.js?v=07b9dfde","app.css?v=dffb821b","cloud.js?v=57541a90","lang-hi.js?v=a703385d","lang-mr.js?v=301947f6","manifest.webmanifest","icon-192.png","icon-180.png","a/show.woff2","a/text.woff2","a/p-group.webp","a/p-portal.webp","a/p-h-pool.webp","a/p-h-meet.webp"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 const keep=(q,r)=>{if(r.ok){const c=r.clone();caches.open(C).then(x=>x.put(q,c))}return r};

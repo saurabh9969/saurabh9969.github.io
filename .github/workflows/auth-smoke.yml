@@ -1,0 +1,26 @@
+name: Auth UX regression
+on:
+  push:
+    branches: [wt-v7.1-auth, main]
+    paths:
+      - app.js
+      - app.css
+      - index.html
+      - sw.js
+      - tests/**
+      - .github/workflows/auth-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auth-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/auth-smoke.cjs
