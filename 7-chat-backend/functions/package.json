@@ -1,0 +1,8 @@
+{
+  "name": "weekend-tribe-chat",
+  "private": true,
+  "main": "index.js",
+  "engines": {"node": "22"},
+  "scripts": {"test": "node --test moderation.test.cjs"},
+  "dependencies": {"firebase-admin": "^13.0.0", "firebase-functions": "^6.3.0"}
+}

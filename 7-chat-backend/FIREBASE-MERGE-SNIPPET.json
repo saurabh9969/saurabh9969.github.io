@@ -1,0 +1,5 @@
+{
+  "functions": [
+    {"source": "7-chat-backend/functions", "codebase": "community-chat"}
+  ]
+}
