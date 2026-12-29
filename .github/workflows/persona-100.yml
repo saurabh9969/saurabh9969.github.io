@@ -1,0 +1,26 @@
+name: 100-user isolated persona regression
+on:
+  push:
+    branches: [wt-v7.1-persona-100]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  personas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.52.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/persona-100.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: persona-test-results
+          path: |
+            persona-results.json
+            persona-failures/
