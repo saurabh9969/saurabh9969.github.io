@@ -33,11 +33,20 @@
         ]
       },
       {
-        "source": "/@(index.html|sw.js|config.js|cloud.js|scene3d.js|manifest.webmanifest)",
+        "source": "/@(index.html|sw.js|config.js|cloud.js|app.js|app.css|lang-hi.js|lang-mr.js|push.js|scene3d.js|manifest.webmanifest)",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/a/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
           }
         ]
       }
