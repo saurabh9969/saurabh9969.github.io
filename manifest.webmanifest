@@ -1,12 +1,12 @@
 {
  "name": "Weekend Tribe Pune",
  "short_name": "Weekend Tribe",
- "description": "You pick the date. We throw the party.",
+ "description": "You pick everything. We throw the party.",
  "start_url": "./?s=direct",
  "scope": "./",
  "display": "standalone",
- "background_color": "#04303f",
- "theme_color": "#04303f",
+ "background_color": "#031c24",
+ "theme_color": "#031c24",
  "icons": [
   {
    "src": "icon-192.png",
@@ -38,7 +38,7 @@
  "shortcuts": [
   {
    "name": "Join a party",
-   "url": "./?s=app#party",
+   "url": "./?s=app#week",
    "icons": [
     {
      "src": "icon-192.png",
