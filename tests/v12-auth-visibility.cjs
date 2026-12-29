@@ -1,0 +1,33 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),app=fs.readFileSync(path.join(root,'app.js'),'utf8'),css=fs.readFileSync(path.join(root,'app.css'),'utf8'),html=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const code=app.slice(app.indexOf('function me99(){'),app.indexOf('const start9='));
+let count=0;
+for(const [live,guest,name] of [[true,true,''],[false,true,''],[true,false,'Example Member'],[true,false,'']]){
+ const tags={},classes=new Set(),clicks=[];
+ const make=(tag,props={},...children)=>({tag,...props,children,dataset:{},style:{},classList:{add:x=>classes.add(x)},get childElementCount(){return this.children.length},replaceChildren(...c){this.children=c},setAttribute(k,v){this[k]=v}});
+ tags.bar=make('div');tags.bell9={after(x){tags.me99=x}};tags.acctBtn={click(){clicks.push('account')}};
+ const env={WT:{live,who:()=>({guest,name})},$:id=>tags[id],btn:(c,t,click)=>make('button',{click},t),el:make,document:{querySelector:()=>null},nameOf:()=>'',st:{},door9:()=>clicks.push('door')};
+ vm.runInNewContext(code+'\nme99();me99();',env);
+ assert(tags.me99 && !tags.me99.hidden && tags.me99.style.visibility==='');
+ assert(classes.has('wt-auth-ready'));
+ assert.equal(tags.me99['aria-label'],guest?'Sign in':'You are signed in as '+name);
+ tags.me99.click();assert.deepEqual(clicks,[live&&guest?'door':'account']);
+ count+=4;
+}
+assert.match(css,/#bar:not\(\.wt-auth-ready\) #acctBtn\{display:inline-flex!important/);
+assert.match(css,/#bar\.wt-auth-ready #acctBtn\{display:none!important/);
+assert.match(css,/body\.at-home #bar:not\(\.wt-auth-ready\) #acctBtn\{grid-area:1\/2\}/);
+assert.match(css,/body:not\(\.at-home\) #bar:not\(\.wt-auth-ready\) #acctBtn\{grid-area:1\/3\}/);
+assert.match(html,/Sign-in is loading\. Wait a moment/);
+assert.match(app,/Continue with Google in Chrome/);
+assert.match(app,/S\.browser_fallback_url/);
+assert.match(app,/auth\/unauthorized-domain/);
+assert.match(app,/Sign-in is temporarily unavailable/);
+const appVersion=html.match(/app\.js\?v=([a-f0-9]+)/)[1],cssVersion=html.match(/app\.css\?v=([a-f0-9]+)/)[1];
+assert(sw.includes('app.js?v='+appVersion)&&sw.includes('app.css?v='+cssVersion));
+assert(sw.includes('wt-v12-auth-'+appVersion));
+assert.match(fs.readFileSync(path.join(root,'android/gradle.properties'),'utf8'),/^wtHost=weekendtribepune\.web\.app$/m);
+assert(!fs.readFileSync(path.join(root,'android/app/src/main/res/xml/shortcuts.xml'),'utf8').includes('USERNAME.github.io'));
+count+=13;
+console.log('PASS:',count,'offline UI-state, fallback, cache, and APK-host assertions; not a real device or Firebase login test.');

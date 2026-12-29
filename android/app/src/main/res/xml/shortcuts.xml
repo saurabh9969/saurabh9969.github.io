@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut android:shortcutId="party" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_party">
-        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.weekendtribe.pune" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://USERNAME.github.io/?s=android#party" />
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.weekendtribe.pune" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://weekendtribepune.web.app/?s=android#week" />
     </shortcut>
     <shortcut android:shortcutId="plan" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_plan">
-        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.weekendtribe.pune" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://USERNAME.github.io/?s=android#apna-event" />
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.weekendtribe.pune" android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity" android:data="https://weekendtribepune.web.app/?s=android#apna-event" />
     </shortcut>
 </shortcuts>
